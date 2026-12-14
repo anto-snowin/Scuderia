@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scuderia.dev/schemas/v1/workflow.schema.json",
+  "title": "Workflow",
+  "description": "Canonical coordinated multi-agent workflow definition shared across Skill, Runtime, and UI.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "objective",
+    "requirements",
+    "execution_mode",
+    "status",
+    "priority",
+    "tasks",
+    "dependencies",
+    "max_parallel_tasks"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "objective": { "type": "string", "minLength": 5, "maxLength": 8000 },
+    "requirements": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": ["host", "runtime", "hybrid"]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "CREATED",
+        "PLANNING",
+        "READY",
+        "RUNNING",
+        "PAUSED",
+        "WAITING_FOR_APPROVAL",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "normal", "high", "critical"]
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "./task.schema.json" }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "$ref": "./task-dependency.schema.json" }
+    },
+    "assigned_agent_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+      "default": []
+    },
+    "context_snapshot_id": { "type": ["string", "null"], "maxLength": 128 },
+    "max_parallel_tasks": { "type": "integer", "minimum": 1, "maximum": 32 },
+    "created_by": { "type": ["string", "null"], "maxLength": 128 },
+    "final_output": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "error_summary": { "type": ["string", "null"], "maxLength": 2000 },
+    "created_at": { "type": ["string", "null"], "format": "date-time" },
+    "updated_at": { "type": ["string", "null"], "format": "date-time" },
+    "started_at": { "type": ["string", "null"], "format": "date-time" },
+    "completed_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}

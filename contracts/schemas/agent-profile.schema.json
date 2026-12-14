@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scuderia.dev/schemas/v1/agent-profile.schema.json",
+  "title": "AgentProfile",
+  "description": "Canonical profile of a registered or host-discovered AI agent in Scuderia.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "description",
+    "agent_type",
+    "protocol",
+    "auth_scheme",
+    "capabilities",
+    "status",
+    "enabled",
+    "max_concurrency",
+    "timeout_seconds"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "name": { "type": "string", "minLength": 2, "maxLength": 128 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "agent_type": {
+      "type": "string",
+      "enum": ["host", "native", "external", "a2a", "mcp", "custom"]
+    },
+    "protocol": {
+      "type": "string",
+      "enum": [
+        "host_subagent",
+        "scuderia_native",
+        "http_rest",
+        "a2a_v1",
+        "mcp_stdio",
+        "mcp_sse",
+        "custom"
+      ]
+    },
+    "endpoint": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "maxLength": 1024
+    },
+    "auth_scheme": {
+      "type": "string",
+      "enum": ["none", "bearer_secret_ref", "hmac_secret_ref", "oauth2_ref", "host_managed"]
+    },
+    "credential_ref": {
+      "type": ["string", "null"],
+      "description": "Reference alias to a server-side secret; never a raw credential or token.",
+      "maxLength": 256
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "$ref": "./agent-capability.schema.json" }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["available", "busy", "running", "waiting", "failed", "offline"]
+    },
+    "enabled": { "type": "boolean" },
+    "max_concurrency": { "type": "integer", "minimum": 1, "maximum": 64 },
+    "timeout_seconds": { "type": "integer", "minimum": 5, "maximum": 86400 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "default": {}
+    },
+    "last_active_at": { "type": ["string", "null"], "format": "date-time" },
+    "created_at": { "type": ["string", "null"], "format": "date-time" },
+    "updated_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scuderia.dev/schemas/v1/task-dependency.schema.json",
+  "title": "TaskDependency",
+  "description": "Directed acyclic graph edge expressing prerequisite and synchronization barriers between tasks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "workflow_id",
+    "task_id",
+    "depends_on_task_id",
+    "dependency_type",
+    "condition"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "workflow_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "depends_on_task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "dependency_type": {
+      "type": "string",
+      "enum": ["finish_to_start", "artifact_barrier", "approval_gate"]
+    },
+    "required_artifact_keys": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+      "default": []
+    },
+    "condition": {
+      "type": "string",
+      "enum": ["all_succeeded", "verified_only"]
+    },
+    "created_at": { "type": ["string", "null"], "format": "date-time" }
+  }
+}
