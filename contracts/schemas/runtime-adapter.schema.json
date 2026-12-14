@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scuderia.dev/schemas/v1/runtime-adapter.schema.json",
+  "title": "RuntimeAdapterContract",
+  "description": "Contract governing runtime discovery, capabilities, and synchronization between UI/Skill and Scuderia Backend.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["capabilities", "health"],
+  "properties": {
+    "capabilities": { "$ref": "#/$defs/RuntimeCapabilities" },
+    "health": { "$ref": "#/$defs/RuntimeHealthStatus" }
+  },
+  "$defs": {
+    "RuntimeCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "api_version",
+        "supports_persistence",
+        "supports_sse",
+        "supports_external_agents",
+        "supports_a2a",
+        "supports_mcp",
+        "supports_recovery"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "api_version": { "type": "string", "const": "v1" },
+        "supports_persistence": { "type": "boolean" },
+        "supports_sse": { "type": "boolean" },
+        "supports_external_agents": { "type": "boolean" },
+        "supports_a2a": { "type": "boolean" },
+        "supports_mcp": { "type": "boolean" },
+        "supports_recovery": { "type": "boolean" }
+      }
+    },
+    "RuntimeHealthStatus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "reachable",
+        "status",
+        "version",
+        "active_workflows",
+        "registered_agents",
+        "checked_at"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "reachable": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["healthy", "degraded", "unavailable"]
+        },
+        "version": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "active_workflows": { "type": "integer", "minimum": 0 },
+        "registered_agents": { "type": "integer", "minimum": 0 },
+        "checked_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

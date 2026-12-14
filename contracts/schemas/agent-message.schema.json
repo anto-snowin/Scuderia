@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scuderia.dev/schemas/v1/agent-message.schema.json",
+  "title": "AgentMessage",
+  "description": "Structured, auditable communication envelope routed between agents and the coordination layer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "workflow_id",
+    "sender_agent_id",
+    "message_type",
+    "subject",
+    "content",
+    "timestamp"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "workflow_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "task_id": { "type": ["string", "null"], "maxLength": 128 },
+    "sender_agent_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "recipient_agent_id": {
+      "type": ["string", "null"],
+      "maxLength": 128,
+      "description": "Target agent ID, or null when broadcast to workflow participants."
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "task_handoff",
+        "context_update",
+        "artifact_share",
+        "status_report",
+        "clarification_request",
+        "conflict_notice",
+        "approval_request",
+        "verification_result",
+        "system_notice"
+      ]
+    },
+    "subject": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "content": { "type": "string", "minLength": 1, "maxLength": 16000 },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true,
+      "default": {}
+    },
+    "artifact_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+      "default": []
+    },
+    "correlation_id": { "type": ["string", "null"], "maxLength": 128 },
+    "reply_to_message_id": { "type": ["string", "null"], "maxLength": 128 },
+    "timestamp": { "type": "string", "format": "date-time" }
+  }
+}

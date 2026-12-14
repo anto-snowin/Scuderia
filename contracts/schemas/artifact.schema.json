@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scuderia.dev/schemas/v1/artifact.schema.json",
+  "title": "Artifact",
+  "description": "Versioned output produced and exchanged by agents across a workflow.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "workflow_id",
+    "task_id",
+    "produced_by_agent_id",
+    "key",
+    "name",
+    "artifact_type",
+    "mime_type",
+    "version",
+    "checksum_sha256",
+    "size_bytes",
+    "storage_uri",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "workflow_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "produced_by_agent_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z][a-zA-Z0-9._-]*$"
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "artifact_type": {
+      "type": "string",
+      "enum": ["document", "code", "diagram", "dataset", "plan", "report", "patch", "binary", "other"]
+    },
+    "mime_type": { "type": "string", "minLength": 3, "maxLength": 128 },
+    "version": { "type": "integer", "minimum": 1 },
+    "checksum_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "size_bytes": { "type": "integer", "minimum": 0 },
+    "storage_uri": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Logical artifact URI or relative repository/store key; never exposes unsafe path traversal."
+    },
+    "inline_preview": { "type": ["string", "null"], "maxLength": 16000 },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "default": {}
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

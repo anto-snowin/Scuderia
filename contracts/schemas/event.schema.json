@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scuderia.dev/schemas/v1/event.schema.json",
+  "title": "ScuderiaEvent",
+  "description": "Immutable synchronization and lifecycle event emitted over SSE and persisted in the event log.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "sequence_number",
+    "workflow_id",
+    "event_type",
+    "severity",
+    "source",
+    "payload",
+    "timestamp"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "sequence_number": { "type": "integer", "minimum": 1 },
+    "workflow_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "task_id": { "type": ["string", "null"], "maxLength": 128 },
+    "agent_id": { "type": ["string", "null"], "maxLength": 128 },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "workflow.created",
+        "workflow.planned",
+        "workflow.started",
+        "workflow.paused",
+        "workflow.resumed",
+        "workflow.waiting_approval",
+        "workflow.completed",
+        "workflow.failed",
+        "workflow.cancelled",
+        "task.created",
+        "task.blocked",
+        "task.ready",
+        "task.assigned",
+        "task.started",
+        "task.completed",
+        "task.verified",
+        "task.failed",
+        "task.retrying",
+        "task.cancelled",
+        "agent.registered",
+        "agent.updated",
+        "agent.status_changed",
+        "message.sent",
+        "artifact.created",
+        "context.updated",
+        "barrier.satisfied",
+        "conflict.detected",
+        "conflict.resolved",
+        "recovery.triggered",
+        "approval.requested",
+        "approval.decided"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["debug", "info", "warning", "error", "critical"]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "skill",
+        "orchestrator",
+        "scheduler",
+        "sync_engine",
+        "adapter",
+        "recovery",
+        "security",
+        "user"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "trace_id": { "type": ["string", "null"], "maxLength": 128 },
+    "timestamp": { "type": "string", "format": "date-time" }
+  }
+}

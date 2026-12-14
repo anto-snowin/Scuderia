@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scuderia.dev/schemas/v1/host-adapter.schema.json",
+  "title": "HostExecutionAdapterContract",
+  "description": "Contract governing host-provided subagent delegation and hybrid fallback when runtime is optional or absent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["capabilities", "delegation_request", "delegation_result"],
+  "properties": {
+    "capabilities": { "$ref": "#/$defs/HostCapabilities" },
+    "delegation_request": { "$ref": "#/$defs/HostDelegationRequest" },
+    "delegation_result": { "$ref": "#/$defs/HostDelegationResult" }
+  },
+  "$defs": {
+    "HostCapabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "platform",
+        "supports_subagents",
+        "supports_parallel_delegation",
+        "supports_background_tasks",
+        "supports_mcp_tools",
+        "supports_workspace_isolation",
+        "max_concurrent_subagents"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "platform": {
+          "type": "string",
+          "enum": [
+            "antigravity",
+            "claude_code",
+            "codex",
+            "gemini_cli",
+            "generic_host",
+            "browser_local"
+          ]
+        },
+        "supports_subagents": { "type": "boolean" },
+        "supports_parallel_delegation": { "type": "boolean" },
+        "supports_background_tasks": { "type": "boolean" },
+        "supports_mcp_tools": { "type": "boolean" },
+        "supports_workspace_isolation": { "type": "boolean" },
+        "max_concurrent_subagents": { "type": "integer", "minimum": 1, "maximum": 64 }
+      }
+    },
+    "HostDelegationRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "workflow_id",
+        "task_id",
+        "task_key",
+        "role_title",
+        "objective",
+        "instructions",
+        "required_capabilities",
+        "workspace_mode",
+        "requires_approval"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "workflow_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "task_key": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "role_title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "objective": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "instructions": { "type": "string", "minLength": 1, "maxLength": 16000 },
+        "required_capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+        },
+        "context_summary": { "type": "string", "maxLength": 16000, "default": "" },
+        "input_artifacts": {
+          "type": "array",
+          "items": { "$ref": "./artifact.schema.json" },
+          "default": []
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "default": []
+        },
+        "workspace_mode": {
+          "type": "string",
+          "enum": ["inherit", "branch", "share"]
+        },
+        "requires_approval": { "type": "boolean" }
+      }
+    },
+    "HostDelegationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "workflow_id",
+        "task_id",
+        "host_delegation_id",
+        "status",
+        "output_summary",
+        "output_payload",
+        "produced_artifacts"
+      ],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "workflow_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "host_delegation_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "failed", "waiting_for_approval", "cancelled"]
+        },
+        "output_summary": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "output_payload": { "type": "object", "additionalProperties": true },
+        "produced_artifacts": {
+          "type": "array",
+          "items": { "$ref": "./artifact.schema.json" }
+        },
+        "error": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["code", "message", "retryable"],
+          "properties": {
+            "code": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+            "retryable": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}
