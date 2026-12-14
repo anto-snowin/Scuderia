@@ -1,0 +1,238 @@
+# ==============================================================================
+# Scuderia — Git Exclusions
+# Universal AI Agent Coordination & Synchronization Platform
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. General (OS, Editors, Temporary Files, Logs, Generic Build Artifacts)
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux / Unix
+*~
+.directory
+.Trash-*
+
+# IDEs & Editors (ignore local workspace state; allow shared configs if needed)
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+*.swp
+*.swo
+*.swn
+*.bak
+*.sublime-workspace
+*.sublime-project
+
+# Temporary & Patch Files
+*.tmp
+*.temp
+*.orig
+*.rej
+tmp/
+temp/
+
+# Logs
+/logs/
+backend/logs/
+frontend/logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+uvicorn.log*
+
+# Generic Build / Distribution Outputs
+/dist/
+/build/
+/out/
+backend/dist/
+backend/build/
+*.tsbuildinfo
+
+# ------------------------------------------------------------------------------
+# 2. Frontend (Node, Next.js, TypeScript, Caches, Generated Files)
+# ------------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+.pnp
+.pnp.*
+
+# Next.js build & runtime output
+.next/
+frontend/.next/
+frontend/out/
+.vercel/
+
+# Generated Next.js & tooling files
+next-env.d.ts
+frontend/next-env.d.ts
+*.generated.*
+
+# Frontend caches
+.cache/
+.eslintcache
+.stylelintcache
+.swc/
+.turbo/
+.vite/
+
+# NOTE: Do NOT ignore frontend/package-lock.json
+
+# ------------------------------------------------------------------------------
+# 3. Backend (Python Virtual Environments, Bytecode, Tool Caches)
+# ------------------------------------------------------------------------------
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+backend/.venv/
+backend/venv/
+
+# Python bytecode & compiled artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.dll
+*.dylib
+
+# Packaging & distribution
+*.egg-info/
+.eggs/
+*.egg
+.installed.cfg
+*.whl
+pip-wheel-metadata/
+share/python-wheels/
+
+# Python static analysis, test & package caches
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pyre/
+.pytype/
+.uv-cache/
+
+# NOTE: Do NOT ignore backend/uv.lock, contracts/python/uv.lock, or backend/alembic/versions/
+
+# ------------------------------------------------------------------------------
+# 4. Environment, Secrets & Security
+# ------------------------------------------------------------------------------
+# Local environment files (secrets MUST NOT be committed)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+backend/.env
+backend/.env.local
+backend/.env.*.local
+
+# Always commit environment templates
+!.env.example
+!**/.env.example
+
+# Keys, certificates, credentials & tokens
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.jks
+id_rsa*
+id_ed25519*
+*.token
+*.api_key
+.tokens/
+.secrets/
+/secrets/
+credentials.json
+*.credentials.json
+*.secrets.json
+*.secrets.yaml
+*.secrets.yml
+*.secrets.toml
+config.local.*
+settings.local.*
+
+# ------------------------------------------------------------------------------
+# 5. Database & Runtime Local Storage
+# ------------------------------------------------------------------------------
+# Local SQLite databases & temporary journal/WAL files
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+*.db-journal
+*.tmp.db
+
+# Database dumps & backups
+*.dump
+*.sql.gz
+*.bak.sql
+/backups/
+
+# Runtime local state & generated workflow artifacts (not repo assets)
+/var/
+backend/var/
+/data/
+backend/data/
+/runtime_artifacts/
+
+# NOTE: Do NOT ignore backend/alembic/versions/*.py (migrations MUST be committed)
+
+# ------------------------------------------------------------------------------
+# 6. Testing, Coverage & Browser Automation Tooling
+# ------------------------------------------------------------------------------
+# Coverage reports
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+*.lcov
+coverage.xml
+nosetests.xml
+.nyc_output/
+
+# Test & automation artifacts
+test-results/
+frontend/test-results/
+playwright-report/
+frontend/playwright-report/
+playwright/.cache/
+blob-report/
+*.trace.zip
+.hypothesis/
+.nox/
+.tox/
