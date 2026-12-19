@@ -39,8 +39,8 @@ class AgentStatus(StrEnum):
 
 class AuthScheme(StrEnum):
     NONE = "none"
-    BEARER_SECRET_REF = "bearer_secret_ref"
-    HMAC_SECRET_REF = "hmac_secret_ref"
+    BEARER_SECRET_REF = "bearer_secret_ref"  # noqa: S105
+    HMAC_SECRET_REF = "hmac_secret_ref"  # noqa: S105
     OAUTH2_REF = "oauth2_ref"
     HOST_MANAGED = "host_managed"
 
