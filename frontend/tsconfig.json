@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
@@ -23,9 +27,15 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@contracts": ["../contracts/typescript/index.ts"],
-      "@contracts/*": ["../contracts/typescript/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@contracts": [
+        "../contracts/typescript/index.ts"
+      ],
+      "@contracts/*": [
+        "../contracts/typescript/*"
+      ]
     }
   },
   "include": [
@@ -35,7 +45,14 @@
     "vitest.config.ts",
     "playwright.config.ts",
     "../contracts/typescript/**/*.ts",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", ".next", "out", "playwright-report", "test-results"]
+  "exclude": [
+    "node_modules",
+    ".next",
+    "out",
+    "playwright-report",
+    "test-results"
+  ]
 }

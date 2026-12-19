@@ -180,20 +180,20 @@ Run `uv run python scripts/validate_contracts.py` from `backend/` after modifyin
 Scuderia is built incrementally phase by phase:
 
 - [x] **Phase 0 — Project Structure & Foundation** (`.gitignore`, config, lockfiles, 11 canonical contracts, architecture docs)
-- [ ] **Phase 1 — Frontend Foundation** (design system, navigation, landing page, Three.js/R3F hero, scroll & motion choreography)
-- [ ] **Phase 2 — Skill Foundation** (`SKILL.md`, coordination policies, plan validation scripts, example workflows)
-- [ ] **Phase 3 — Backend Foundation** (FastAPI app, SQLAlchemy models, Alembic migrations, agent registry, workflow & task endpoints)
-- [ ] **Phase 4 — Orchestration Engine** (capability matching, DAG validation, concurrency-bounded scheduling, parallel execution)
-- [ ] **Phase 5 — Synchronization** (messaging, event log, shared context, artifacts, execution barriers, SSE streaming)
-- [ ] **Phase 6 — Host & Runtime Integration** (runtime detection, host/runtime adapters, hybrid fallback)
-- [ ] **Phase 7 — Reliability** (failure detection, safe retries, reassignment, conflict resolution, recovery, approvals)
-- [ ] **Phase 8 — Dashboard Integration** (real API integration across all command center pages & analytics)
-- [ ] **Phase 9 — Testing & Release** (4-agent E2E suite, security/performance checks, open-source release docs)
+- [x] **Phase 1 — Frontend Foundation** (design system, navigation, 12-section landing page, Three.js/R3F hero, scroll & motion choreography)
+- [x] **Phase 2 — Skill Foundation** (`SKILL.md`, coordination policies, portable DAG validator script, example workflows)
+- [x] **Phase 3 — Backend Foundation** (FastAPI app, 14 SQLAlchemy models, Alembic config, auth, agent registry, workflow & task endpoints)
+- [x] **Phase 4 — Orchestration Engine** (capability matching, DAG validation, concurrency-bounded scheduling, parallel execution waves)
+- [x] **Phase 5 — Synchronization** (messaging, event log, shared context, checksummed versioned artifacts, execution barriers, SSE streaming)
+- [x] **Phase 6 — Host & Runtime Integration** (runtime detection, host/native/external/A2A/MCP adapters, hybrid fallback)
+- [x] **Phase 7 — Reliability** (timeout detection, safe side-effect-aware retries, conflict detection, recovery, approval gates)
+- [x] **Phase 8 — Dashboard Integration** (real API v1 wiring across all command center pages, React Flow DAGs, SSE streams, auth settings, analytics)
+- [x] **Phase 9 — Testing & Release** (unit, integration & 4-agent E2E tests, Apache-2.0 `LICENSE`, `CONTRIBUTING.md`, GitHub templates, CI & Docker)
 
 ---
 
 ## Contributing & License
 
-Contributions are welcome! See `CONTRIBUTING.md` (added in Phase 9) and `.github/` templates for guidelines.
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) and `.github/` templates for guidelines.
 
-Licensed under the **Apache License 2.0**.
+Licensed under the [Apache License 2.0](LICENSE).

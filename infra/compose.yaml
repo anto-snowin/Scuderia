@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/docker/backend.Dockerfile
+    environment:
+      SCUDERIA_ENV: production
+      SCUDERIA_HOST: 0.0.0.0
+      SCUDERIA_PORT: 8000
+      SCUDERIA_DATABASE_URL: sqlite+aiosqlite:///./var/scuderia.db
+      SCUDERIA_AUTH_ENABLED: "true"
+      SCUDERIA_SECRET_KEY: "${SCUDERIA_SECRET_KEY:-change-me-in-production}"
+    ports:
+      - "8000:8000"
+    volumes:
+      - scuderia_var:/app/var
+
+volumes:
+  scuderia_var:

@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "id": "wf-parallel-audit-example",
+  "title": "Parallel Security & Performance Audit",
+  "objective": "Run security, performance, and contract-compliance audits in parallel and synthesize one prioritized action report.",
+  "requirements": [
+    "All three audit tracks must run concurrently",
+    "Synthesis waits until all three audit reports clear the barrier"
+  ],
+  "execution_mode": "host",
+  "status": "READY",
+  "priority": "normal",
+  "max_parallel_tasks": 3,
+  "tasks": [
+    {
+      "schema_version": "1.0.0",
+      "id": "task-sec-audit",
+      "workflow_id": "wf-parallel-audit-example",
+      "key": "security-audit",
+      "title": "Security Audit",
+      "description": "Inspect auth boundaries, credential handling, and input validation.",
+      "status": "READY",
+      "priority": "high",
+      "required_capabilities": ["review.security"],
+      "execution_mode": "host",
+      "expected_outputs": ["security-report"],
+      "side_effecting": false,
+      "requires_approval": false,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_seconds": 1.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 240,
+      "attempt_count": 0
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "task-perf-audit",
+      "workflow_id": "wf-parallel-audit-example",
+      "key": "performance-audit",
+      "title": "Performance Audit",
+      "description": "Inspect bundle size, 3D frame budgets, and query latency risks.",
+      "status": "READY",
+      "priority": "normal",
+      "required_capabilities": ["review.performance"],
+      "execution_mode": "host",
+      "expected_outputs": ["performance-report"],
+      "side_effecting": false,
+      "requires_approval": false,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_seconds": 1.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 240,
+      "attempt_count": 0
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "task-contract-audit",
+      "workflow_id": "wf-parallel-audit-example",
+      "key": "contract-audit",
+      "title": "Contract Compliance Audit",
+      "description": "Verify JSON Schema, TypeScript, and Python Pydantic parity.",
+      "status": "READY",
+      "priority": "normal",
+      "required_capabilities": ["verification.contracts"],
+      "execution_mode": "host",
+      "expected_outputs": ["contract-report"],
+      "side_effecting": false,
+      "requires_approval": false,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_seconds": 1.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 180,
+      "attempt_count": 0
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "task-synthesis",
+      "workflow_id": "wf-parallel-audit-example",
+      "key": "synthesis",
+      "title": "Synthesize Audit Report",
+      "description": "Merge all three audit reports into a single ranked remediation roadmap.",
+      "status": "BLOCKED",
+      "priority": "high",
+      "required_capabilities": ["documentation.synthesis"],
+      "execution_mode": "host",
+      "expected_outputs": ["audit-summary"],
+      "side_effecting": false,
+      "requires_approval": true,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_seconds": 1.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 240,
+      "attempt_count": 0
+    }
+  ],
+  "dependencies": [
+    {
+      "schema_version": "1.0.0",
+      "id": "dep-sec-syn",
+      "workflow_id": "wf-parallel-audit-example",
+      "task_id": "task-synthesis",
+      "depends_on_task_id": "task-sec-audit",
+      "dependency_type": "artifact_barrier",
+      "required_artifact_keys": ["security-report"],
+      "condition": "all_succeeded"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "dep-perf-syn",
+      "workflow_id": "wf-parallel-audit-example",
+      "task_id": "task-synthesis",
+      "depends_on_task_id": "task-perf-audit",
+      "dependency_type": "artifact_barrier",
+      "required_artifact_keys": ["performance-report"],
+      "condition": "all_succeeded"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "dep-contract-syn",
+      "workflow_id": "wf-parallel-audit-example",
+      "task_id": "task-synthesis",
+      "depends_on_task_id": "task-contract-audit",
+      "dependency_type": "artifact_barrier",
+      "required_artifact_keys": ["contract-report"],
+      "condition": "all_succeeded"
+    }
+  ]
+}

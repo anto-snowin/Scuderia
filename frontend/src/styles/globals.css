@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-void: #070708;
+  --color-obsidian: #0c0d10;
+  --color-graphite: #111317;
+  --color-charcoal: #171a20;
+  --color-steel: #1f232b;
+  --color-carbon-line: rgba(255, 255, 255, 0.08);
+  --color-carbon-line-strong: rgba(255, 255, 255, 0.16);
+  --color-racing-red: #e10600;
+  --color-racing-red-bright: #ff2b24;
+  --color-racing-red-dim: rgba(225, 6, 0, 0.14);
+  --color-warm-white: #f5f3ef;
+  --color-silver: #adb5c2;
+  --color-muted: #727a88;
+  --color-emerald-signal: #10b981;
+  --color-amber-signal: #f59e0b;
+  --color-sky-signal: #38bdf8;
+
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #070708;
+    color: #f5f3ef;
+    scroll-behavior: auto;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #070708;
+    color: #f5f3ef;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(225, 6, 0, 0.35);
+    color: #f5f3ef;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #e10600;
+    outline-offset: 2px;
+  }
+}
+
+/* Precision motorsport telemetry grid background */
+.scuderia-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.scuderia-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.scuderia-surface {
+  background: linear-gradient(180deg, rgba(23, 26, 32, 0.88) 0%, rgba(12, 13, 16, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.scuderia-surface-interactive {
+  background: linear-gradient(180deg, rgba(23, 26, 32, 0.82) 0%, rgba(12, 13, 16, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    transform 220ms ease;
+}
+
+.scuderia-surface-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, rgba(29, 33, 41, 0.9) 0%, rgba(16, 18, 22, 0.95) 100%);
+}
+
+/* Subtle horizontal carbon accent divider */
+.telemetry-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(225, 6, 0, 0.7) 0%,
+    rgba(255, 255, 255, 0.12) 18%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070708;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232730;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #363c49;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

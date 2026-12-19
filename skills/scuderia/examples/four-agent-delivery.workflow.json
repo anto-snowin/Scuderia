@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "id": "wf-four-agent-delivery-example",
+  "title": "Four-Agent Product Delivery",
+  "objective": "Research a product idea, design its architecture, implement frontend and backend modules in parallel, and verify the final deliverable.",
+  "requirements": [
+    "Produce structured versioned artifacts at every milestone",
+    "Run frontend and backend development tasks concurrently once architecture completes",
+    "Verify final deliverable before marking the workflow completed"
+  ],
+  "execution_mode": "hybrid",
+  "status": "READY",
+  "priority": "high",
+  "max_parallel_tasks": 4,
+  "tasks": [
+    {
+      "schema_version": "1.0.0",
+      "id": "task-research",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "key": "research",
+      "title": "Research Requirements & Domain Constraints",
+      "description": "Investigate user requirements, prior art, and technical constraints.",
+      "status": "READY",
+      "priority": "normal",
+      "required_capabilities": ["research.analysis"],
+      "execution_mode": "hybrid",
+      "expected_outputs": ["research-brief"],
+      "side_effecting": false,
+      "requires_approval": false,
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_seconds": 1.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 300,
+      "attempt_count": 0
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "task-architecture",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "key": "architecture",
+      "title": "Design System Architecture",
+      "description": "Define component boundaries, data models, and API contracts from the research brief.",
+      "status": "BLOCKED",
+      "priority": "high",
+      "required_capabilities": ["architecture.design"],
+      "execution_mode": "hybrid",
+      "expected_outputs": ["architecture-spec"],
+      "side_effecting": false,
+      "requires_approval": false,
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_seconds": 1.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 300,
+      "attempt_count": 0
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "task-dev-frontend",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "key": "dev-frontend",
+      "title": "Build Frontend Prototype",
+      "description": "Implement the UI views and API client matching the architecture specification.",
+      "status": "BLOCKED",
+      "priority": "high",
+      "required_capabilities": ["coding.implementation"],
+      "execution_mode": "hybrid",
+      "expected_outputs": ["frontend-module"],
+      "side_effecting": false,
+      "requires_approval": false,
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_seconds": 2.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 600,
+      "attempt_count": 0
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "task-dev-backend",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "key": "dev-backend",
+      "title": "Build Backend Service",
+      "description": "Implement API endpoints, validation, and tests matching the architecture specification.",
+      "status": "BLOCKED",
+      "priority": "high",
+      "required_capabilities": ["coding.implementation"],
+      "execution_mode": "hybrid",
+      "expected_outputs": ["backend-module"],
+      "side_effecting": false,
+      "requires_approval": false,
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_seconds": 2.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 600,
+      "attempt_count": 0
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "task-review",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "key": "review",
+      "title": "Review, Test & Verify Delivery",
+      "description": "Inspect both modules, verify contract alignment, check security, and approve final output.",
+      "status": "BLOCKED",
+      "priority": "critical",
+      "required_capabilities": ["review.verification"],
+      "execution_mode": "hybrid",
+      "expected_outputs": ["verification-report"],
+      "side_effecting": false,
+      "requires_approval": false,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_seconds": 1.0,
+        "allow_retry_side_effects": false
+      },
+      "timeout_seconds": 300,
+      "attempt_count": 0
+    }
+  ],
+  "dependencies": [
+    {
+      "schema_version": "1.0.0",
+      "id": "dep-res-arch",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "task_id": "task-architecture",
+      "depends_on_task_id": "task-research",
+      "dependency_type": "artifact_barrier",
+      "required_artifact_keys": ["research-brief"],
+      "condition": "all_succeeded"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "dep-arch-fe",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "task_id": "task-dev-frontend",
+      "depends_on_task_id": "task-architecture",
+      "dependency_type": "artifact_barrier",
+      "required_artifact_keys": ["architecture-spec"],
+      "condition": "all_succeeded"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "dep-arch-be",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "task_id": "task-dev-backend",
+      "depends_on_task_id": "task-architecture",
+      "dependency_type": "artifact_barrier",
+      "required_artifact_keys": ["architecture-spec"],
+      "condition": "all_succeeded"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "dep-fe-rev",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "task_id": "task-review",
+      "depends_on_task_id": "task-dev-frontend",
+      "dependency_type": "finish_to_start",
+      "required_artifact_keys": [],
+      "condition": "all_succeeded"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "dep-be-rev",
+      "workflow_id": "wf-four-agent-delivery-example",
+      "task_id": "task-review",
+      "depends_on_task_id": "task-dev-backend",
+      "dependency_type": "finish_to_start",
+      "required_artifact_keys": [],
+      "condition": "all_succeeded"
+    }
+  ]
+}
